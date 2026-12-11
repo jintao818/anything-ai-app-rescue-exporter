@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anything AI App Shutdown Rescue — Dry-Run Scanner &amp; Cost Calculator</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --card: #131a26;
+    --border: #253248;
+    --text: #e6edf7;
+    --muted: #93a4bd;
+    --accent: #38bdf8;
+    --danger: #f43f5e;
+    --warn: #f59e0b;
+    --ok: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .banner {
+    background: linear-gradient(135deg, #1e1320, #131a26);
+    border: 1px solid var(--danger); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
+    background: rgba(244,63,94,0.18); color: #fda4af; border: 1px solid rgba(244,63,94,0.45);
+    margin-bottom: 6px;
+  }
+  h1 { margin: 4px 0 6px; font-size: 20px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0; }
+  .timeline {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+  }
+  .tbox {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px;
+    font-size: 12px;
+  }
+  .tbox strong { display: block; font-size: 13px; color: #fff; }
+  .tbox.hot { border-color: var(--danger); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  .tab.active { background: #172538; color: var(--accent); border-color: var(--accent); }
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .panel.active { display: block; }
+  textarea, select, input[type="text"], input[type="number"] {
+    width: 100%; background: #0a0f18; color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px; font-family: monospace; font-size: 12px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .grid2, .timeline { grid-template-columns: 1fr; } }
+  .btn {
+    background: var(--accent); color: #06131f; border: none; border-radius: 6px;
+    padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 13px; margin-top: 8px;
+  }
+  .btn.sec { background: #1e293b; color: var(--text); border: 1px solid var(--border); }
+  .stat-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+  .stat {
+    flex: 1; min-width: 140px; background: #0d1420; border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px;
+  }
+  .stat .num { font-size: 20px; font-weight: 800; color: var(--accent); }
+  .stat .lbl { font-size: 11px; color: var(--muted); }
+  pre {
+    background: #080c13; border: 1px solid var(--border); border-radius: 6px;
+    padding: 10px; overflow-x: auto; font-size: 11px; color: #cbd5e1; margin: 6px 0;
+  }
+  .chk { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid #1e293b; font-size: 13px; }
+  .cta {
+    margin-top: 14px; background: #0f1d2e; border: 1px solid var(--accent);
+    border-radius: 8px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .cta a {
+    background: var(--ok); color: #052e16; text-decoration: none; padding: 8px 12px;
+    border-radius: 6px; font-weight: 700; font-size: 12px;
+  }
+  .cta a.alt { background: var(--warn); color: #1c1100; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <span class="badge">DEC 11 SHUTDOWN RESCUE TOOL · 100% CLIENT-SIDE</span>
+    <h1>Anything AI App Shutdown Rescue — Dry-Run Scanner &amp; Cost Calculator</h1>
+    <p class="sub">Audit your Anything (create.xyz) export locally in-browser. Zero uploads, zero servers, zero secrets sent over the network.</p>
+    <div class="timeline">
+      <div class="tbox hot"><strong>Dec 11, 2026 — Editor Locked</strong>No new edits in Anything builder.</div>
+      <div class="tbox hot"><strong>Jan 4, 2027 — Hosting Ends</strong><code>.created.app</code> &amp; backends go offline.</div>
+      <div class="tbox"><strong>Mar 4, 2027 — Deletion</strong>Unexported code/DBs permanently wiped.</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('scanner', this)">1. Export / Config Dry-Run Scanner</button>
+    <button class="tab" onclick="showTab('cost', this)">2. Hosting Cost Savings ($0 vs $20+/mo)</button>
+    <button class="tab" onclick="showTab('checklist', this)">3. Zero-Downtime DNS &amp; Stripe Checklist</button>
+  </div>
+
+  <div id="scanner" class="panel active">
+    <label for="codeInput" style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;">
+      Paste your <code>package.json</code>, HTML/JS snippet, or <code>.env</code> keys (values are auto-redacted locally):
+    </label>
+    <textarea id="codeInput" rows="8">{
+  "name": "my-anything-saas",
+  "scripts": { "build": "vite build" },
+  "dependencies": { "react": "^18.3.1", "vite": "^5.4.0", "stripe": "^16.0.0" }
+}
+// Example lock-in reference:
+// const API = "https://my-saas.created.app/api/checkout";
+// STRIPE_WEBHOOK_SECRET=whsec_example_redacted</textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn" onclick="runScan()">Run Local Dry-Run Audit</button>
+      <button class="btn sec" onclick="loadSample('nextjs')">Load Next.js + Auth Sample</button>
+      <button class="btn sec" onclick="loadSample('static')">Load Static SPA Sample</button>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="num" id="sScore">--</div><div class="lbl">Readiness Score / 100</div></div>
+      <div class="stat"><div class="num" id="sStack">--</div><div class="lbl">Detected Stack</div></div>
+      <div class="stat"><div class="num" id="sRefs">--</div><div class="lbl">.created.app Refs</div></div>
+      <div class="stat"><div class="num" id="sEnv">--</div><div class="lbl">Redacted Env Keys</div></div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <strong style="font-size:12px;color:var(--accent);">Generated Cloudflare Pages <code>wrangler.toml</code> + <code>_redirects</code></strong>
+        <pre id="outCf">Click "Run Local Dry-Run Audit" to generate.</pre>
+      </div>
+      <div>
+        <strong style="font-size:12px;color:var(--accent);">Generated Vercel <code>vercel.json</code> + Redacted <code>.env.example</code></strong>
+        <pre id="outVc">Click "Run Local Dry-Run Audit" to generate.</pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="cost" class="panel">
+    <div class="grid2">
+      <div>
+        <label style="font-size:12px;color:var(--muted);">Number of Hosted Anything Apps</label>
+        <input type="number" id="cApps" value="2" min="1" max="50" oninput="calcCost()">
+      </div>
+      <div>
+        <label style="font-size:12px;color:var(--muted);">Needs Managed Postgres DB?</label>
+        <select id="cDb" onchange="calcCost()">
+          <option value="free">Yes — Free Tier (Neon / Supabase $0/mo)</option>
+          <option value="pro">Yes — Production Scale (Supabase Pro $25/mo)</option>
+          <option value="none">No — Static / Frontend Only ($0/mo)</option>
+        </select>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="num" id="costReplit">$480/yr</div><div class="lbl">Replit Core Est. ($20/mo+)</div></div>
+      <div class="stat"><div class="num" id="costSelf">$0/yr</div><div class="lbl">Cloudflare Pages / Vercel Self-Host</div></div>
+      <div class="stat"><div class="num" style="color:var(--ok);" id="costSave">$480/yr</div><div class="lbl">12-Month Savings</div></div>
+    </div>
+    <p class="sub">Compare full Replit / Lovable / Bolt / Vercel+Supabase breakdowns in the <a href="https://qibalancemeditation.com/articles/anything-ai-app-builder-alternative-migration-cost-guide-20261211/" target="_blank" rel="noopener" style="color:var(--accent);">Anything Alternatives &amp; Migration Cost Guide</a>.</p>
+  </div>
+
+  <div id="checklist" class="panel">
+    <p class="sub" style="margin-bottom:10px;">Progress auto-saves locally in your browser (<code>localStorage</code>):</p>
+    <div id="chkList"></div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <strong style="font-size:14px;">Need full ZIP extraction + 100-route live archiver + deploy scripts?</strong>
+      <div class="sub">Download the Free Dry-Run CLI or unlock the <strong>$19 Pro Migration Kit</strong> below — or book a 24h async Done-For-You rescue on Contra (0% fee escrow, text + Loom).</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="alt" href="https://contra.com/w_wa_m1lqs6cs/work?r=w_wa_m1lqs6cs" target="_blank" rel="noopener">Book 24h Async Rescue ($149+)</a>
+      <a href="https://github.com/jintao818/anything-ai-app-rescue-exporter" target="_blank" rel="noopener">MIT Dry-Run CLI on GitHub</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function loadSample(kind) {
+  if (kind === 'nextjs') {
+    document.getElementById('codeInput').value =
+      '{\n  "name": "client-portal",\n  "scripts": { "build": "next build" },\n  "dependencies": { "next": "15.1.0", "next-auth": "^5.0.0", "@supabase/supabase-js": "^2.45.0" }\n}\n// https://portal.created.app/api/auth/callback\n// DATABASE_URL=postgres://redacted\n// NEXTAUTH_SECRET=redacted';
+  } else {
+    document.getElementById('codeInput').value =
+      '{\n  "name": "landing-tool",\n  "scripts": { "build": "vite build" },\n  "dependencies": { "react": "^18.3.1", "vite": "^5.4.0" }\n}\n// https://landing.created.app/';
+  }
+  runScan();
+}
+
+function runScan() {
+  const txt = document.getElementById('codeInput').value || '';
+  const refs = txt.match(/(?:https?:\/\/)?[a-z0-9._-]+\.(?:created\.app|create\.xyz|createanything\.com)(?:\/[^\s"'`<>)]*)?/gi) || [];
+  const envMatches = [...txt.matchAll(/^(?:\s*(?:\/\/\s*)?(?:export\s+)?)([A-Z][A-Z0-9_]{2,60})\s*=/gm)].map(m => m[1]);
+  const envKeys = [...new Set(envMatches)];
+  const hasNext = /"next"\s*:/.test(txt);
+  const hasVite = /"vite"\s*:/.test(txt);
+  const hasStripe = /stripe|whsec_|pk_live_/i.test(txt);
+  const hasAuth = /next-auth|clerk|auth\/callback/i.test(txt);
+  const hasDb = /DATABASE_URL|supabase|postgres|neon/i.test(txt);
+
+  const stack = hasNext ? 'Next.js' : (hasVite ? 'Vite + React' : 'Static HTML / JS');
+  const outDir = hasNext ? '.next' : 'dist';
+  let score = 100 - Math.min(25, refs.length * 8) - (hasAuth ? 20 : 0) - (hasDb ? 15 : 0) - (hasStripe ? 10 : 0);
+  score = Math.max(15, score);
+
+  document.getElementById('sScore').textContent = score + '/100';
+  document.getElementById('sStack').textContent = stack;
+  document.getElementById('sRefs').textContent = String(refs.length);
+  document.getElementById('sEnv').textContent = String(envKeys.length);
+
+  document.getElementById('outCf').textContent =
+    'name = "anything-rescued-app"\ncompatibility_date = "2026-12-11"\npages_build_output_dir = "' + outDir + '"\n\n# _redirects:\n/* /index.html 200';
+
+  const envBlock = envKeys.length ? envKeys.map(k => k + '=').join('\n') : '# No env keys detected';
+  document.getElementById('outVc').textContent =
+    JSON.stringify({ rewrites: [{ source: '/(.*)', destination: '/index.html' }] }, null, 2) +
+    '\n\n# .env.example (values stripped):\n' + envBlock;
+}
+
+function calcCost() {
+  const parsedApps = parseInt(document.getElementById('cApps').value, 10);
+  const apps = Math.min(50, Math.max(1, Number.isFinite(parsedApps) ? parsedApps : 1));
+  const db = document.getElementById('cDb').value;
+  const replitYr = (20 + Math.max(0, apps - 1) * 10) * 12;
+  const selfYr = (db === 'pro' ? 25 : 0) * 12;
+  document.getElementById('costReplit').textContent = '$' + replitYr + '/yr';
+  document.getElementById('costSelf').textContent = '$' + selfYr + '/yr';
+  document.getElementById('costSave').textContent = '$' + Math.max(0, replitYr - selfYr) + '/yr';
+}
+
+const CHECKS = [
+  'Download full export ZIP + DB dump from anything.com/migrate before Mar 4, 2027',
+  'Run Dry-Run Audit to flag all hardcoded .created.app / create.xyz URLs',
+  'Re-enter redacted .env secrets into Cloudflare Pages or Vercel dashboard',
+  'Add SECOND Stripe webhook URL on new host BEFORE switching DNS',
+  'Add new OAuth callback URL to Google / GitHub / Supabase / Clerk',
+  'Lower DNS TTL to 60s, point CNAME/A to new host, verify TLS + $1 test checkout'
+];
+const KEY = 'anything_rescue_chk_v1';
+function renderChecks() {
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const el = document.getElementById('chkList');
+  el.innerHTML = '';
+  CHECKS.forEach((txt, i) => {
+    const row = document.createElement('label');
+    row.className = 'chk';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!state[i];
+    cb.onchange = () => {
+      state[i] = cb.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    };
+    const span = document.createElement('span');
+    span.textContent = txt;
+    row.appendChild(cb);
+    row.appendChild(span);
+    el.appendChild(row);
+  });
+}
+
+runScan();
+calcCost();
+renderChecks();
+</script>
+</body>
+</html>
