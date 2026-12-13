@@ -1,5 +1,8 @@
 # Anything AI App Emergency Rescue & Migration Kit (v1.0)
 
+> **Diagnostic-First Positioning (Free Dry-Run Diagnostic -> Paid Full Migration Pack):** The free CLI diagnoses lock-in routes and redacts secrets locally. Unlock the **complete automated Cloudflare Pages / Vercel migrator, 100-route archiver & zero-downtime Stripe/DNS playbook ($19)** on [itch.io](https://jintaoauto.itch.io/anything-ai-app-emergency-rescue-kit?utm_source=github&utm_medium=readme&utm_campaign=diagnostic_paywall) or book a **24–48h Done-For-You async migration ($149, zero calls)** on [Contra](https://contra.com/w/w_wa_m1lqs6cs?utm_source=github&utm_medium=readme&utm_campaign=diagnostic_paywall).
+
+
 > **Dec 11, 2026**: Anything (formerly `create.xyz`) disabled its app editor.
 > **Jan 4, 2027**: Hosted `.created.app` subdomains and managed backends go offline.
 > **Mar 4, 2027**: Unexported code, databases, assets, and secrets are permanently deleted.
