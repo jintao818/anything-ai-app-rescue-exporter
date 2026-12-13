@@ -6,6 +6,16 @@
 
 This zero-dependency Python 3.10+ toolkit audits and migrates your Anything AI web apps to **$0/mo Cloudflare Pages** or **Vercel** — without getting locked into $20+/mo Replit plans or breaking live Stripe webhooks and custom DNS.
 
+
+## Free Dry-Run CLI ($0) vs. Pro Rescue Kit ($19) vs. 24h Async Migration ($149+)
+
+| Deliverable | Free Dry-Run CLI ($0) | Pro Rescue Kit ($19) | 24h Async Migration ($149+) |
+| :--- | :---: | :---: | :---: |
+| **Local Browser Scanner & ZIP Audit** | Included (Zero upload) | Included | Included |
+| **Auto-Scaffold to $0/mo Cloudflare Pages / Vercel** | — | **Full Automated Migrator + 100-Route Archiver** | **Done-For-You End-to-End Migration** |
+| **DNS, Custom Domain & Live Stripe Webhook Cutover** | — | **Step-by-Step Zero-Downtime Playbook** | **Executed & Verified Async (Zero Calls)** |
+| **Direct Link** | This MIT Repo | [Unlock $19 Pro Kit on itch.io](https://jintaoauto.itch.io/anything-ai-app-emergency-rescue-kit?utm_source=github&utm_medium=readme&utm_campaign=zero_config_sync) | [Book 24h Async Slot on Contra](https://contra.com/w/w_wa_m1lqs6cs?utm_source=github&utm_medium=readme&utm_campaign=zero_config_sync) |
+
 ## Quick Start (Free Dry-Run Diagnostic — 60 Seconds)
 
 ```bash
